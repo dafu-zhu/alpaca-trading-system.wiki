@@ -1,4 +1,4 @@
-## What's an order book
+# What's an order book
 
 An order book is a real-time list of buy and sell orders for a financial instrument, organized by price level. It's what exchanges use to match buyers and sellers.
 
@@ -15,42 +15,38 @@ HistoricalGateway -> MarketOrderBook -> OrderBook -> Strategy -> MatchingEngine 
 
 MarketOrderBook generates an OrderBook object, then MatchingEngine takes in an order and match it against the existing order book. 
 
-## Real Market Order Failure Scenarios
+# Real Market Order Failure Scenarios
 
-1. Insufficient Liquidity
+## Insufficient Liquidity
 
-  Order size exceeds available liquidity at desired price level
-
+Order size exceeds available liquidity at desired price level
   - Order: Buy 1000 @ $100
   - Book: Only 300 available @ $100
   - Result: Partial fill (300) or rejection (depends on TIF)
 
-2. Time-In-Force (TIF) Constraints
+## Time-In-Force (TIF) Constraints
 
-  Different order durations:
-
+Different order durations:
   - IOC (Immediate or Cancel): Fill what you can immediately, cancel rest
   - FOK (Fill or Kill): Fill completely or reject entirely
   - GTC (Good Till Cancel): Stays in book until filled or cancelled
   - DAY: Expires at end of trading day
 
-3. Slippage Limits
+## Slippage Limits
 
-  Price moves unfavorably beyond acceptable threshold
+Price moves unfavorably beyond acceptable threshold
   - Order: Market buy with 2% max slippage
   - Best ask moves from $100 to $103 during execution
   - Result: REJECTED (3% > 2% limit)
 
-4. Risk Management Failures
+## Risk Management Failures
 
-  RiskEngine already has basic checks (risk_engine.py:16-26):
-
+RiskEngine already has basic checks (risk_engine.py:16-26):
   - Position limits exceeded
   - Order size too large
   - Insufficient margin/capital
 
-5. Market Conditions
-
+## Market Conditions
   - Circuit breakers / trading halts
   - Volatility-based rejections
   - Market closed
